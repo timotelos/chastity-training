@@ -1,0 +1,349 @@
+/* =========================================================================
+   Goddess Evelyn — Comic Book theme. Cream page, black ink, dark pink/red.
+   ========================================================================= */
+:root {
+  --paper:      #f6efe0;   /* comic page cream */
+  --panel:      #fffdf6;   /* panel white */
+  --ink:        #15121a;   /* near-black ink */
+  --accent:     #cc1f57;   /* dark pink-red */
+  --accent-deep:#8c0f39;
+  --accent-soft:#ffd9e6;   /* speech-bubble pink */
+  --muted:      #6a6270;
+  --good:       #128a5a;
+  --dot:        rgba(204,31,87,.16);
+  --shadow:     6px 6px 0 var(--ink);
+  --shadow-sm:  4px 4px 0 var(--ink);
+  --display: "Bangers", "Impact", "Arial Black", sans-serif;
+  --body:    "Comic Neue", "Comic Sans MS", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+  background-color: var(--paper);
+  /* ben-day halftone dots */
+  background-image: radial-gradient(var(--dot) 1.4px, transparent 1.6px);
+  background-size: 13px 13px;
+}
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 22px 18px 70px; }
+
+/* ---------- Header ---------- */
+header.app { text-align: center; padding: 18px 10px 22px; }
+.crest {
+  font-family: var(--display);
+  font-size: 30px; color: var(--accent);
+  -webkit-text-stroke: 1.5px var(--ink); letter-spacing: 3px;
+}
+header.app h1 {
+  font-family: var(--display);
+  font-size: clamp(34px, 8vw, 62px);
+  line-height: .96; font-weight: 400; letter-spacing: 1.5px;
+  color: var(--accent);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-2deg);
+  margin: 8px auto 14px; max-width: 18ch;
+}
+header.app .sub {
+  display: inline-block;
+  font-weight: 700; font-size: 14px; letter-spacing: .4px;
+  background: var(--ink); color: var(--paper);
+  padding: 5px 14px; border-radius: 999px; transform: rotate(-1deg);
+}
+
+/* ---------- Comic panel base ---------- */
+.progress-card, .card, .panel, .celebrate {
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Progress ---------- */
+.progress-card { padding: 16px 18px; margin-bottom: 20px; }
+.progress-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.progress-top b { font-family: var(--display); letter-spacing: 1px; font-size: 22px; font-weight: 400; }
+.progress-top span {
+  font-family: var(--display); font-size: 20px; color: var(--paper);
+  background: var(--accent); border: 2.5px solid var(--ink); border-radius: 8px;
+  padding: 1px 10px; box-shadow: var(--shadow-sm); transform: rotate(2deg);
+}
+.bar {
+  height: 16px; background: var(--paper); border: 2.5px solid var(--ink);
+  border-radius: 999px; margin-top: 12px; overflow: hidden;
+}
+.bar > i {
+  display: block; height: 100%; width: 0; border-radius: 999px;
+  background-color: var(--accent);
+  background-image: radial-gradient(rgba(255,255,255,.5) 1.2px, transparent 1.4px);
+  background-size: 8px 8px;
+  transition: width .5s ease;
+}
+.phase-pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.pill {
+  font-weight: 700; font-size: 12px; padding: 4px 11px; border-radius: 999px;
+  border: 2.5px solid var(--ink); color: var(--ink); background: var(--paper);
+}
+.pill.active { color: var(--paper); background: var(--accent); transform: rotate(-1.5deg); }
+.pill.done { background: var(--ink); color: var(--paper); }
+.pill.done::before { content: "★ "; color: var(--accent); }
+
+/* ---------- Tabs ---------- */
+nav.tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+nav.tabs button {
+  flex: 1; min-width: 130px; cursor: pointer;
+  font-family: var(--display); font-size: 19px; letter-spacing: .5px;
+  background: var(--panel); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 8px;
+  padding: 9px 10px; box-shadow: var(--shadow-sm);
+  transition: transform .08s, background .12s;
+}
+nav.tabs button:hover { background: var(--accent-soft); }
+nav.tabs button.active {
+  background: var(--accent); color: var(--paper);
+  transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---------- Day navigation ---------- */
+.day-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.day-nav button {
+  cursor: pointer; font-family: var(--display); font-size: 17px; letter-spacing: .5px;
+  background: var(--ink); color: var(--paper);
+  border: 3px solid var(--ink); border-radius: 8px; padding: 7px 16px;
+  box-shadow: var(--shadow-sm); transition: transform .08s;
+}
+.day-nav button:hover:not(:disabled) { background: var(--accent); }
+.day-nav button:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.day-nav button:disabled { opacity: .3; cursor: not-allowed; }
+.day-jump { font-weight: 700; font-size: 13px; }
+.day-jump select {
+  font-family: var(--body); font-weight: 700;
+  background: var(--panel); color: var(--ink); border: 2.5px solid var(--ink);
+  border-radius: 8px; padding: 6px 8px; font-size: 13px; margin-left: 6px;
+}
+
+/* ---------- Day card ---------- */
+.card { padding: 24px 24px 22px; position: relative; }
+.card .phase-tag {
+  display: inline-block; font-weight: 700; font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--paper); background: var(--ink); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
+}
+.card h2 {
+  font-family: var(--display); font-weight: 400; letter-spacing: 1px;
+  font-size: 32px; line-height: 1.02; color: var(--accent);
+  -webkit-text-stroke: .6px var(--ink);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.card h2 .daynum {
+  font-size: 15px; color: var(--paper); background: var(--accent);
+  border: 2.5px solid var(--ink); padding: 3px 12px; border-radius: 8px;
+  box-shadow: var(--shadow-sm); transform: rotate(-2deg); -webkit-text-stroke: 0;
+}
+.card .focus { color: var(--muted); font-style: italic; font-weight: 700; margin: 12px 0 18px; font-size: 15px; }
+
+.tasks { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.tasks li {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--paper); border: 2.5px solid var(--ink);
+  border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: .1s;
+}
+.tasks li:hover { background: var(--accent-soft); }
+.tasks li.checked { background: #eef7f0; border-style: dashed; }
+.tasks li .box {
+  flex: none; width: 24px; height: 24px; border-radius: 6px; margin-top: 0;
+  border: 2.5px solid var(--ink); display: grid; place-items: center;
+  font-family: var(--display); font-size: 18px; color: transparent; background: var(--panel);
+}
+.tasks li.checked .box { color: var(--accent); }
+.tasks li span.t { font-size: 15.5px; font-weight: 700; }
+.tasks li.checked span.t { color: var(--muted); text-decoration: line-through; font-weight: 400; }
+
+.toy-reminder {
+  margin-top: 16px; font-size: 13.5px; font-weight: 700;
+  background: var(--accent-soft); border: 2.5px dashed var(--accent-deep);
+  border-radius: 8px; padding: 11px 14px; color: var(--accent-deep);
+}
+
+.journal { margin-top: 20px; }
+.journal label { display: block; font-family: var(--display); font-size: 17px; letter-spacing: .5px; margin-bottom: 7px; }
+.journal textarea {
+  width: 100%; min-height: 96px; resize: vertical;
+  background: var(--paper); color: var(--ink);
+  border: 2.5px solid var(--ink); border-radius: 8px; padding: 11px 13px;
+  font-family: var(--body); font-weight: 700; font-size: 14.5px; line-height: 1.5;
+}
+.journal textarea:focus { outline: none; border-color: var(--accent); }
+.journal .saved { font-size: 12px; font-weight: 700; color: var(--good); margin-top: 6px; height: 14px; opacity: 0; transition: opacity .3s; }
+.journal .saved.show { opacity: 1; }
+
+/* ---------- Complete button + speech bubble ---------- */
+.day-actions { margin-top: 20px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.btn-complete {
+  cursor: pointer; font-family: var(--display); font-size: 20px; letter-spacing: .8px;
+  border: 3px solid var(--ink); border-radius: 8px; padding: 9px 22px;
+  color: var(--paper); background: var(--accent);
+  box-shadow: var(--shadow); transition: transform .08s;
+}
+.btn-complete:hover { transform: translateY(-1px); }
+.btn-complete:active { transform: translate(3px,3px); box-shadow: 3px 3px 0 var(--ink); }
+.btn-complete.is-done { background: var(--ink); color: var(--paper); }
+.btn-complete.is-done::before { content: "★ "; color: var(--accent); }
+
+.affirm {
+  position: relative; font-weight: 700; font-style: italic; font-size: 14.5px;
+  background: var(--accent-soft); color: var(--accent-deep);
+  border: 2.5px solid var(--ink); border-radius: 14px; padding: 8px 14px;
+}
+.affirm::before {  /* speech-bubble tail */
+  content: ""; position: absolute; left: -10px; top: 12px;
+  border-width: 7px 11px 7px 0; border-style: solid;
+  border-color: transparent var(--ink) transparent transparent;
+}
+.affirm::after {
+  content: ""; position: absolute; left: -6px; top: 13px;
+  border-width: 6px 9px 6px 0; border-style: solid;
+  border-color: transparent var(--accent-soft) transparent transparent;
+}
+
+/* ---------- Start / overview panels ---------- */
+.panel { padding: 22px 24px; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: 1px; color: var(--accent); -webkit-text-stroke: .5px var(--ink); }
+.panel h3 {
+  font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .8px;
+  margin: 24px 0 10px; color: var(--ink);
+  display: inline-block; border-bottom: 4px solid var(--accent);
+}
+.panel p.lead { color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.list li {
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 8px; padding: 11px 14px;
+  font-weight: 700;
+}
+.list li b { color: var(--accent-deep); }
+.list li .note { display: block; color: var(--muted); font-weight: 400; font-size: 13.5px; margin-top: 3px; }
+.list.checks li { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.list.checks li:hover { background: var(--accent-soft); }
+.list.checks li .box {
+  flex: none; width: 22px; height: 22px; border-radius: 6px; margin-top: 1px;
+  border: 2.5px solid var(--ink); display: grid; place-items: center;
+  font-family: var(--display); font-size: 16px; color: transparent; background: var(--panel);
+}
+.list.checks li.checked .box { color: var(--accent); }
+.list.checks li.checked b { color: var(--muted); text-decoration: line-through; }
+
+.callout {
+  border: 3px solid var(--ink); background: var(--paper);
+  border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 14px; font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.callout b { color: var(--accent-deep); }
+.callout.safety { border-color: var(--accent); background: #fff2f6; }
+.callout.safety b { color: var(--accent); }
+.callout.toy { background: var(--accent-soft); }
+.callout.toy b { font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: .5px; color: var(--accent-deep); }
+
+.danger-zone { margin-top: 28px; text-align: center; }
+.danger-zone button {
+  cursor: pointer; font-family: var(--display); font-size: 15px; letter-spacing: .5px;
+  background: var(--paper); color: var(--accent);
+  border: 2.5px solid var(--accent); border-radius: 8px; padding: 8px 18px;
+}
+.danger-zone button:hover { background: var(--accent); color: var(--paper); }
+
+footer { text-align: center; color: var(--muted); font-weight: 700; font-size: 12px; margin-top: 36px; }
+.lock-exit { display: inline-block; margin-top: 8px; color: var(--accent); text-decoration: none; border-bottom: 2px solid var(--accent); }
+.lock-exit:hover { color: var(--accent-deep); }
+
+.hidden { display: none !important; }
+
+/* ---------- Waiting / 12h countdown card ---------- */
+.locked-card { text-align: center; }
+.lock-wait { padding: 18px 6px 6px; }
+.lock-big { font-size: 52px; line-height: 1; }
+.wait-lead { font-weight: 700; font-size: 16px; color: var(--ink); margin: 12px auto 4px; max-width: 34ch; }
+.countdown {
+  font-family: var(--display); font-weight: 400; letter-spacing: 3px;
+  font-size: clamp(40px, 11vw, 68px); color: var(--accent);
+  -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink);
+  margin: 14px 0 10px;
+}
+.wait-sub { font-weight: 700; font-size: 13.5px; color: var(--muted); max-width: 36ch; margin: 0 auto; }
+
+/* ---------- Hidden developer dock ---------- */
+#dev-dock { position: fixed; right: 16px; bottom: 16px; z-index: 60; font-family: var(--body); }
+#dev-lock {
+  width: 46px; height: 46px; cursor: pointer; font-size: 20px;
+  background: var(--panel); border: 3px solid var(--accent); border-radius: 12px;
+  box-shadow: var(--shadow-sm); opacity: 0; transition: opacity .2s, transform .08s, box-shadow .08s;
+}
+#dev-lock:hover { opacity: .4; }
+#dev-lock:active { opacity: .55; transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+/* keep it revealed while the dev panel is open so it's easy to re-lock */
+#dev-dock:has(#dev-panel:not(.hidden)) #dev-lock { opacity: .55; }
+#dev-panel {
+  position: absolute; right: 0; bottom: 46px; width: 240px;
+  background: var(--panel); border: 3px solid var(--ink); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 14px;
+}
+.dev-title { font-family: var(--display); font-size: 17px; letter-spacing: .6px; color: var(--accent); margin-bottom: 8px; }
+#dev-code {
+  width: 100%; font-family: var(--body); font-weight: 700; font-size: 14px;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 8px; padding: 8px 10px;
+}
+#dev-code:focus { outline: none; border-color: var(--accent); }
+#dev-unlock, .dev-relock {
+  width: 100%; margin-top: 8px; cursor: pointer; font-family: var(--display); font-size: 16px; letter-spacing: .5px;
+  color: var(--paper); background: var(--accent); border: 2.5px solid var(--ink); border-radius: 8px; padding: 7px;
+}
+.dev-relock { background: var(--ink); margin-top: 10px; }
+.dev-err { color: var(--accent); font-weight: 700; font-size: 12.5px; margin-top: 6px; text-align: center; }
+.dev-status {
+  font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.5;
+  background: var(--paper); border: 2px dashed var(--ink); border-radius: 8px; padding: 7px 9px; margin-bottom: 10px;
+}
+.dev-status b { color: var(--accent-deep); }
+.dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dev-grid button {
+  cursor: pointer; font-family: var(--body); font-weight: 700; font-size: 12px;
+  background: var(--paper); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 8px; padding: 7px 4px;
+}
+.dev-grid button:hover { background: var(--accent-soft); }
+.dev-grid button.dev-danger { color: var(--accent); border-color: var(--accent); }
+.dev-grid button.dev-danger:hover { background: var(--accent); color: var(--paper); }
+
+/* ---------- Celebration ---------- */
+.celebrate { text-align: center; padding: 26px; margin-bottom: 20px; background: var(--accent-soft); }
+.celebrate h2 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: 1px; color: var(--accent); -webkit-text-stroke: 1px var(--ink); }
+.celebrate p { color: var(--accent-deep); font-weight: 700; margin-top: 6px; }
+
+@media (max-width: 560px) {
+  .wrap { padding: 18px 14px 60px; }
+  .card { padding: 18px 15px; }
+  .panel { padding: 18px 15px; }
+  nav.tabs button { min-width: calc(50% - 5px); font-size: 16px; }
+  header.app h1 { -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink); }
+
+  /* progress header stays on one tidy row */
+  .progress-top b { font-size: 19px; }
+
+  /* day navigation: Prev / Next share a row, the Jump-to selector sits below full-width */
+  .day-nav { gap: 10px 8px; }
+  .day-nav #prev-day { order: 1; }
+  .day-nav #next-day { order: 2; }
+  .day-jump { order: 3; flex-basis: 100%; display: flex; align-items: center; gap: 8px; }
+  .day-jump select { flex: 1 1 auto; min-width: 0; margin-left: 0; }
+
+  /* complete button + affirmation stack cleanly and centered */
+  .day-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .btn-complete { width: 100%; text-align: center; }
+  .affirm { align-self: center; text-align: center; }
+  .affirm::before, .affirm::after { display: none; }
+
+  /* dev panel never wider than the screen */
+  #dev-panel { width: min(240px, calc(100vw - 32px)); }
+}

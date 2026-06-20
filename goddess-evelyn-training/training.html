@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Goddess Evelyn · 30-Day Chastity Training</title>
+  <!-- Access guard: bounce back to the landing page if no code was entered. -->
+  <script>
+    if (localStorage.getItem("ge-access") !== "granted") {
+      location.replace("index.html");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <div class="crest">♛</div>
+      <h1>Goddess Evelyn's Chastity Training</h1>
+      <p class="sub">A 30-day journey of devotion · for consenting adults (18+)</p>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <b id="prog-count">0 / 30 days complete</b>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="bar"><i id="prog-bar"></i></div>
+      <div class="phase-pills" id="phase-pills"></div>
+    </section>
+
+    <nav class="tabs">
+      <button data-tab="today" class="active">Today's Training</button>
+      <button data-tab="start">Start Here · Rules · Kit</button>
+    </nav>
+
+    <main>
+      <div class="tab-panel" data-panel="today"><div id="day-root"></div></div>
+      <div class="tab-panel hidden" data-panel="start"><div id="start-root"></div></div>
+    </main>
+
+    <footer>
+      Private &amp; local — your progress for me is saved only in this browser.
+      Consensual adult roleplay. Comfort and consent override every rule.
+      <br>
+      <a href="#" id="lock-exit" class="lock-exit">🔒 Lock &amp; exit</a>
+    </footer>
+  </div>
+
+  <!-- ---------- Hidden developer dock (bottom-right) ---------- -->
+  <div id="dev-dock">
+    <button id="dev-lock" aria-label="Developer tools">🔒</button>
+    <div id="dev-panel" class="hidden">
+      <div id="dev-gate">
+        <div class="dev-title">Dev access</div>
+        <input id="dev-code" type="password" placeholder="code" autocomplete="off" spellcheck="false">
+        <button id="dev-unlock">Unlock</button>
+        <div id="dev-err" class="dev-err hidden">Wrong code.</div>
+      </div>
+      <div id="dev-tools" class="hidden">
+        <div class="dev-title">⚙ DEV TOOLS</div>
+        <div id="dev-status" class="dev-status"></div>
+        <div class="dev-grid">
+          <button data-dev="prev">◀ Prev</button>
+          <button data-dev="next">Next ▶</button>
+          <button data-dev="complete">✓ Complete &amp; next</button>
+          <button data-dev="uncomplete">↺ Un-complete</button>
+          <button data-dev="skipwait">⏱ Clear 12h wait</button>
+          <button data-dev="reset" class="dev-danger">♻ Reset program</button>
+        </div>
+        <button id="dev-relock" class="dev-relock">🔒 Hide &amp; re-lock</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="program.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // "Lock & exit" clears the access flag (progress is kept) and returns to the gate.
+    document.getElementById("lock-exit").addEventListener("click", function (e) {
+      e.preventDefault();
+      localStorage.removeItem("ge-access");
+      location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
